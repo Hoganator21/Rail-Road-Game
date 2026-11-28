@@ -1991,7 +1991,7 @@ var packs
 var cine
 var title
 var fps_label: Label
-var settings := {"cab_layout": {}, "title_video": true, "vol_master": 1.0, "vol_engine": 0.9, "vol_horn": 1.0, "vol_ambient": 0.9, "fov": 70.0, "fullscreen": false, "show_fps": false}
+var settings := {"cab_layout": {}, "vol_master": 1.0, "vol_engine": 0.9, "vol_horn": 1.0, "vol_ambient": 0.9, "fov": 70.0, "fullscreen": false, "show_fps": false}
 var profile := {"name": "Engineer", "runs": 0, "miles": 0.0}
 var run_seed := 0
 var jrng := RandomNumberGenerator.new()
@@ -2065,9 +2065,6 @@ func _apply_settings() -> void:
 func set_setting(key: String, v) -> void:
 	settings[key] = v
 	_apply_settings()
-	if key == "title_video" and title_mode:
-		title.start_video()
-		get_viewport().disable_3d = title.video_on()
 	_save_best()
 
 func set_profile_name(n: String) -> void:
@@ -2094,20 +2091,18 @@ func enter_title() -> void:
 		if a.begins_with("--title-start-d="):
 			front_d = float(a.substr(16))
 	_stream()
-	speed = cine.SPEED
+	speed = 0.0
 	snd.start()
-	cine.start()
 	if "--record" in OS.get_cmdline_user_args():
 		hud.visible = false
 	else:
 		title.open()
-	# with title videos installed, the live 3D cinematic is only a fallback
-	get_viewport().disable_3d = title.video_on() and not "--keep3d" in OS.get_cmdline_user_args()
+	# the title is a still picture: no 3D rendering behind it (saves battery on phones)
+	get_viewport().disable_3d = not "--keep3d" in OS.get_cmdline_user_args()
 	_apply_settings()
 
 func _leave_title() -> void:
 	title_mode = false
-	cine.stop()
 	title.close()
 	hud.visible = true
 	BEHIND_KEEP = 450.0
@@ -2130,26 +2125,11 @@ func go_to_main_menu() -> void:
 	enter_title()
 
 func _title_process(delta: float) -> void:
-	var d_prev := front_d
-	speed = cine.SPEED
-	front_d += speed * delta
-	_stream()
-	_joint_clacks(d_prev, front_d)
-	# blow for the crossings just like a real engineer would
-	var xc: Dictionary = xings.whistle_post_ahead(front_d)
+	# quiet: a parked unit idling somewhere off in the yard, plus the wind. No horn.
+	speed = 0.0
 	horn = false
-	if not xc.is_empty():
-		var ah: float = xc["d"] - front_d
-		if ah < 395.0:
-			if not xc.has("ap_t0"):
-				xc["ap_t0"] = time_s
-			var t: float = time_s - xc["ap_t0"]
-			horn = (t < 2.0) or (t > 3.0 and t < 5.0) or (t > 6.0 and t < 6.5) or (t > 7.3 and ah > 0.0)
-	xings.update(delta, front_d, speed, horn, cine.train_len, time_s)
-	_place_cab(delta)
-	cine.update(delta)
-	snd.update(delta, {"speed": speed, "notch": 6, "power": 0.75, "dyn": 0.0, "bp": 90.0, "bc": 0.0, "lbc": 0.0,
-		"emergency": false, "horn": horn, "bell": false, "alert": 0, "running": true})
+	snd.update(delta, {"speed": 0.0, "notch": 0, "power": 0.0, "dyn": 0.0, "bp": 90.0, "bc": 0.0, "lbc": 0.0,
+		"emergency": false, "horn": false, "bell": false, "alert": 0, "running": true})
 
 # ---------------------------------------------------------------- save / continue
 func has_saved_run() -> bool:
