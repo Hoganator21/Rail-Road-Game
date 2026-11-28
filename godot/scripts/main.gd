@@ -200,6 +200,8 @@ func _ready() -> void:
 		elif a.begins_with("--consist="):
 			var cs := a.substr(10).split(",")
 			consist_override = {"cars": int(cs[0]), "load": cs[1], "units": int(cs[2]), "dpu": cs[3] if cs.size() > 3 else "none"}
+		elif a == "--nohud":
+			debug_nohud = true
 		elif a.begins_with("--layout="):
 			debug_layout = a.substr(9)
 		elif a.begins_with("--eye-x="):
@@ -954,6 +956,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # ================================================================ main loop
 func _process(delta: float) -> void:
+	if debug_nohud and hud.visible:
+		hud.visible = false
 	delta = minf(delta, 0.1)
 	if paused:
 		hud.refresh()
@@ -1993,6 +1997,7 @@ var run_seed := 0
 var jrng := RandomNumberGenerator.new()
 
 var debug_layout := ""
+var debug_nohud := false
 func cab_layout() -> String:
 	if debug_layout != "":
 		return debug_layout

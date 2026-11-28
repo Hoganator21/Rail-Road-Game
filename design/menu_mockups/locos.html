@@ -1,0 +1,49 @@
+<html><head><link rel=stylesheet href=base.css><style>
+.list{position:absolute;left:60px;top:200px;width:420px;display:flex;flex-direction:column;gap:12px}
+.card{height:118px;border-radius:10px;background:rgba(10,8,6,.7);border:1px solid rgba(255,255,255,.14);padding:16px 20px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.card .n{font-family:PopM;font-size:26px;letter-spacing:.08em}
+.card .d{font-size:16px;opacity:.7;margin-top:2px}
+.card.on{border-color:#ffd685;background:linear-gradient(90deg,rgba(255,214,133,.25),rgba(10,8,6,.75));}
+.card.on::before{content:"";position:absolute;left:-1px;top:14px;bottom:14px;width:6px;background:#ffd685;border-radius:3px}
+.card.on .n{color:#ffd685}
+.badge{position:absolute;right:16px;top:14px;font-size:13px;font-family:PopM;letter-spacing:.1em;padding:3px 9px;border-radius:10px}
+.hd{background:rgba(120,220,140,.22);color:#9cf0ae}
+.basic{background:rgba(255,214,133,.18);color:#ffd685}
+.spec{position:absolute;right:60px;top:200px;width:460px;background:rgba(10,8,6,.72);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:26px 30px}
+.spec h2{font-family:Cardo;font-size:40px;letter-spacing:.06em;color:#f7eed9}
+.spec .bld{opacity:.65;margin:2px 0 18px;font-size:17px}
+.kv{display:flex;justify-content:space-between;font-size:19px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.kv span:last-child{font-family:PopM;color:#fff3d6}
+.opt{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-family:PopM;font-size:19px;letter-spacing:.08em}
+.arr{width:40px;height:40px;border-radius:20px;border:1px solid rgba(255,255,255,.35);display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.btns{position:absolute;left:0;right:0;bottom:110px;display:flex;justify-content:center;gap:24px}
+.btn{font-family:PopM;letter-spacing:.14em;font-size:24px;padding:16px 38px;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:rgba(10,8,6,.6)}
+.btn.main{background:#ffd685;color:#1b140a;border-color:#ffd685}
+.turn{position:absolute;left:50%;transform:translateX(-50%);bottom:190px;font-size:16px;opacity:.6;letter-spacing:.12em}
+</style></head><body>
+<div class=bg style="background-image:url(bg_title.jpg);filter:blur(10px) brightness(.35)"></div>
+<div style="position:absolute;left:540px;top:150px;width:840px;height:640px;background:url(bg_loco.jpg) center/cover;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)"></div>
+<div style="position:absolute;left:0;right:0;top:56px;text-align:center"><div class=title style="font-size:54px">LOCOMOTIVES</div></div>
+<div class=list>
+ <div class="card on"><span class="badge hd">HD</span><div class=n>EMD SD70ACe</div><div class=d>4,300 hp &middot; AC &middot; wide cab</div></div>
+ <div class=card><span class="badge basic">BASIC</span><div class=n>GE ES44AC</div><div class=d>4,400 hp &middot; AC &middot; wide cab</div></div>
+ <div class=card><span class="badge hd">HD</span><div class=n>EMD GP38-2</div><div class=d>2,000 hp &middot; DC &middot; road switcher</div></div>
+ <div class=card style="opacity:.45"><div class=n>MORE COMING</div><div class=d>new locomotives arrive as downloads</div></div>
+</div>
+<div class=spec>
+ <h2>SD70ACe</h2><div class=bld>EMD &middot; built 2004 &ndash; present</div>
+ <div class=kv><span>Power</span><span>4,300 hp</span></div>
+ <div class=kv><span>Traction</span><span>AC, 6 axles</span></div>
+ <div class=kv><span>Weight</span><span>415,000 lb</span></div>
+ <div class=kv><span>Length</span><span>74 ft 3 in</span></div>
+ <div class=kv><span>Dynamic brake</span><span>Yes</span></div>
+ <div class=opt><span class=gold>CAB</span><span><span class=arr>&#8249;</span>&nbsp; AAR STAND &nbsp;<span class=arr>&#8250;</span></span></div>
+ <div class=opt><span class=gold>UNITS</span><span><span class=arr>&#8249;</span>&nbsp; 2 &nbsp;<span class=arr>&#8250;</span></span></div>
+ <div style="margin-top:18px;font-size:15px;color:#9cf0ae">HD cab installed &middot; 32 MB</div>
+</div>
+<div class=turn>&#8635; DRAG OR RIGHT STICK TO TURN</div>
+<div class=btns><div class=btn>VIEW CAB INTERIOR</div><div class="btn main">SELECT</div></div>
+<div class=hint style="left:0;right:0;justify-content:center"><span><span class=key>&#8597;</span>LOCOMOTIVE</span><span><span class=key>X</span>CAB INTERIOR</span><span><span class=key>A</span>SELECT</span><span><span class=key>B</span>BACK</span></div>
+<div class=note style="left:560px;top:820px;max-width:520px;display:none"></div>
+<div class=ph>PLACEHOLDER ART &mdash; the centre shows the real locomotive in 3D, slowly turning</div>
+</body></html>
