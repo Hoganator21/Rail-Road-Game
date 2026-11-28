@@ -1,0 +1,20 @@
+<html><head><link rel=stylesheet href=s8.css><style>
+.slots{position:absolute;left:80px;right:80px;top:230px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.slot{height:560px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;position:relative}
+.sil{position:absolute;top:40px;left:50%;transform:translateX(-50%);width:200px;height:330px;opacity:.9}
+.slot b{font-family:BCK;font-size:36px;letter-spacing:.1em}
+.slot span{font-size:19px;opacity:.8;letter-spacing:.08em}
+.slot.on{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(217,168,58,.18)}
+.slot.empty{border:2px dashed rgba(236,217,166,.3);background:rgba(20,13,9,.5)}
+</style></head><body>
+<div class=bg style="background-image:url(bg_blur.jpg)"></div>
+<div class=crumb><div class=h2>MAIN MENU</div><div class=h1>PROFILES</div></div>
+<div class=slots>
+ <div class="panel slot on"><svg class=sil viewBox="0 0 100 165"><circle cx=50 cy=22 r=15 fill="#6b4a32"/><path d="M22 60 Q50 40 78 60 L84 120 L70 120 L68 165 L32 165 L30 120 L16 120 Z" fill="#4a2f20"/><path d="M33 52 L67 52 L70 95 L30 95 Z" fill="#d9a83a" opacity=".85"/></svg><b>J. CARTER</b><span>ENGINEER &middot; LEVEL 7</span><span style="margin-top:6px">Career day 14 &middot; Best 18,920</span></div>
+ <div class="panel slot"><svg class=sil viewBox="0 0 100 165"><circle cx=50 cy=22 r=15 fill="#8a6446"/><path d="M24 60 Q50 42 76 60 L80 120 L68 120 L66 165 L34 165 L32 120 L20 120 Z" fill="#3a2a22"/><path d="M34 52 L66 52 L68 95 L32 95 Z" fill="#c5b358" opacity=".8"/></svg><b>M. REYES</b><span>CONDUCTOR &middot; LEVEL 3</span><span style="margin-top:6px">Career day 4</span></div>
+ <div class="panel slot empty"><div style="font-family:BCK;font-size:90px;color:var(--gold);opacity:.8;margin-bottom:120px">+</div><b style="font-size:30px">NEW PROFILE</b><span>Up to 4 per device</span></div>
+ <div class="panel slot empty" style="opacity:.6"><div style="font-family:BCK;font-size:90px;color:var(--gold);opacity:.6;margin-bottom:120px">+</div><b style="font-size:30px">NEW PROFILE</b><span>Empty</span></div>
+</div>
+<div class=hint style="left:0;right:0;justify-content:center"><span><span class=key>A</span>PLAY AS</span><span><span class=key>X</span>CUSTOMIZE</span><span><span class=key>Y</span>DELETE</span><span><span class=key>B</span>BACK</span></div>
+<div class=note style="left:80px;top:830px">Figures are placeholders: each card will show the real 3D character, posed.</div>
+</body></html>

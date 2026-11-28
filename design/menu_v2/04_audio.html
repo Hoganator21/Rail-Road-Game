@@ -1,0 +1,25 @@
+<html><head><link rel=stylesheet href=s8.css><style>
+.row{display:flex;align-items:center;gap:22px;height:96px;padding:0 30px;position:relative}
+.row .n{width:330px;font-family:BCB;font-size:32px;letter-spacing:.12em}
+.row .sl{flex:1;height:12px;border-radius:1px;background:rgba(236,217,166,.14);position:relative}
+.row .sl i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--maroon),var(--gold))}
+.row .sl b{position:absolute;top:-14px;width:16px;height:40px;background:var(--cream);border-radius:2px;box-shadow:0 2px 6px #000}
+.row .v{width:70px;text-align:right;font-family:BCB;font-size:30px}
+.row.on{background:linear-gradient(90deg,rgba(217,168,58,.22),rgba(217,168,58,.04))}
+.row.on::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:8px;background:var(--gold)}
+.row.on .n{color:var(--gold)}
+.row.on .pm{background:var(--gold);color:var(--ink)}
+</style></head><body>
+<div class=bg style="background-image:url(bg_blur.jpg)"></div>
+<div class=crumb><div class=h2>SETTINGS</div><div class=h1>AUDIO</div></div>
+<div class="panel rivets" style="left:280px;right:280px;top:240px;padding:22px 0">
+ <div class="row on"><div class=n>MASTER</div><div class=pm>&minus;</div><div class=sl><i style="width:80%"></i><b style="left:79%"></b></div><div class=pm>+</div><div class=v>80</div></div>
+ <div class=row><div class=n>LOCOMOTIVE</div><div class=pm>&minus;</div><div class=sl><i style="width:90%"></i><b style="left:89%"></b></div><div class=pm>+</div><div class=v>90</div></div>
+ <div class=row><div class=n>HORN &amp; BELL</div><div class=pm>&minus;</div><div class=sl><i style="width:100%"></i><b style="left:98%"></b></div><div class=pm>+</div><div class=v>100</div></div>
+ <div class=row><div class=n>RADIO / DISPATCHER</div><div class=pm>&minus;</div><div class=sl><i style="width:70%"></i><b style="left:69%"></b></div><div class=pm>+</div><div class=v>70</div></div>
+ <div class=row><div class=n>AMBIENCE</div><div class=pm>&minus;</div><div class=sl><i style="width:60%"></i><b style="left:59%"></b></div><div class=pm>+</div><div class=v>60</div></div>
+ <div class=row><div class=n>MENU SOUNDS</div><div class=pm>&minus;</div><div class=sl><i style="width:50%"></i><b style="left:49%"></b></div><div class=pm>+</div><div class=v>50</div></div>
+</div>
+<div class=hint style="left:0;right:0;justify-content:center"><span><span class=key>&#8597;</span>MOVE</span><span><span class=key>&#8596;</span>&minus; / +</span><span><span class=key>Y</span>DEFAULTS</span><span><span class=key>B</span>BACK</span></div>
+<div class=note style="left:40px;top:860px">Drag the slider, or tap &minus; / + (steps of 5). Controller: left / right.</div>
+</body></html>

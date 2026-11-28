@@ -1,0 +1,39 @@
+<html><head><link rel=stylesheet href=s8.css><style>
+.tabs{position:absolute;left:60px;top:200px;display:flex;flex-direction:column;gap:8px;width:260px}
+.tb{font-family:BCB;font-size:28px;letter-spacing:.14em;padding:12px 18px;border-left:6px solid transparent;background:rgba(20,13,9,.55)}
+.tb.on{border-left-color:var(--gold);color:var(--gold);background:linear-gradient(90deg,rgba(217,168,58,.28),rgba(20,13,9,.55))}
+.edit{position:absolute;right:60px;top:170px;width:560px;padding:22px 26px}
+.f{display:flex;align-items:center;justify-content:space-between;margin:14px 0;font-family:BCB;font-size:22px;letter-spacing:.12em}
+.inp{border-bottom:2px solid var(--gold);padding:4px 8px;min-width:230px;font-size:26px;color:#fff3d6}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw i{width:44px;height:44px;border-radius:3px;border:2px solid rgba(0,0,0,.5)}.sw i.on{border-color:var(--cream);box-shadow:0 0 0 2px var(--gold)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.ch{padding:10px 12px;border:1px solid rgba(236,217,166,.25);display:flex;align-items:center;gap:10px;font-family:BCS;font-size:19px;letter-spacing:.08em}
+.ch.on{border-color:var(--gold);background:rgba(217,168,58,.18)}
+.ch em{width:40px;height:22px;display:inline-block;border-radius:2px}
+</style></head><body>
+<div class=bg style="background-image:url(hangar_es44ac.png);background-size:118%;background-position:35% 55%"></div>
+<div class=bg style="background:linear-gradient(90deg,rgba(10,6,4,.8),rgba(10,6,4,0) 24%,rgba(10,6,4,0) 60%,rgba(10,6,4,.88) 72%)"></div>
+<div class=crumb style="top:50px"><div class=h2>LOCOMOTIVES &middot; ES44AC</div><div class=h1 style="font-size:78px">DIESEL SHOP</div></div>
+<div class=tabs><div class="tb on">PAINT</div><div class=tb>LETTERING</div><div class=tb>NUMBERS</div><div class=tb>WEATHERING</div></div>
+<div class="panel rivets edit">
+ <div class=h2>SCHEMES</div>
+ <div class=chips>
+  <div class="ch on"><em style="background:linear-gradient(180deg,#5c1712 55%,#c5b358 55% 70%,#2a1a12 70%)"></em>S8 HERITAGE</div>
+  <div class=ch><em style="background:linear-gradient(180deg,#2c4a2a 55%,#d9a83a 55% 70%,#1a1a14 70%)"></em>PINE &amp; GOLD</div>
+  <div class=ch><em style="background:linear-gradient(180deg,#1d2a44 55%,#d0d0c8 55% 70%,#121418 70%)"></em>MIDNIGHT</div>
+  <div class=ch><em style="background:linear-gradient(180deg,#8a3a14 55%,#ecd9a6 55% 70%,#3a2416 70%)"></em>RUST BELT</div>
+ </div>
+ <div class=h2 style="margin-top:20px">CUSTOM COLORS</div>
+ <div class=f><span>UPPER BODY</span><div class=sw><i class=on style="background:#5c1712"></i><i style="background:#7a2a1a"></i><i style="background:#3a2a5a"></i><i style="background:#2c4a2a"></i><i style="background:linear-gradient(135deg,red,yellow,green,blue)"></i></div></div>
+ <div class=f><span>LOWER BODY</span><div class=sw><i class=on style="background:#2a1a12"></i><i style="background:#141414"></i><i style="background:#4a3a2a"></i><i style="background:linear-gradient(135deg,red,yellow,green,blue)"></i></div></div>
+ <div class=f><span>BAND</span><div class=sw><i class=on style="background:#c5b358"></i><i style="background:#d9a83a"></i><i style="background:#ecd9a6"></i><i style="background:linear-gradient(135deg,red,yellow,green,blue)"></i></div></div>
+ <div class=f><span>PINSTRIPE</span><div class=sw><i class=on style="background:#ecd9a6"></i><i style="background:#d9a83a"></i><i style="background:linear-gradient(135deg,red,yellow,green,blue)"></i></div></div>
+ <div class=h2 style="margin-top:20px">IDENTITY</div>
+ <div class=f><span>ROAD NAME</span><span class=inp>S8</span></div>
+ <div class=f><span>REPORTING MARKS</span><span><span class=inp style="min-width:120px">S8RR</span>&nbsp; <span class=tag style="border:1px solid var(--gold);color:var(--gold)">DEFAULT</span></span></div>
+ <div class=f><span>UNIT NUMBER</span><span><span class=inp style="min-width:120px">1401</span>&nbsp; <span class=tag style="border:1px solid var(--gold);color:var(--gold)">RANDOM</span></span></div>
+ <div style="display:flex;justify-content:flex-end;gap:14px;margin-top:14px"><span class=btn>RESET</span><span class="btn main">APPLY</span></div>
+</div>
+<div class=hint style="left:0;right:0;justify-content:center"><span><span class=key>&#8597;</span>MOVE</span><span><span class=key>&#8596;</span>CHANGE</span><span><span class=key>LB</span><span class=key>RB</span>TABS</span><span><span class=key>R</span>ROTATE</span><span><span class=key>A</span>APPLY</span></div>
+<div class=note style="left:360px;top:860px;max-width:560px">Pick a premade scheme, or set every color yourself (the rainbow swatch opens a full color picker). Road name, reporting marks and numbers: type your own, or keep the default / random.</div>
+</body></html>

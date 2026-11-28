@@ -15,13 +15,14 @@ def _bsdf(m):
     return m.node_tree.nodes["Principled BSDF"]
 
 
-def paint(name, rgb, rough=0.42, grime=0.55, clearcoat=0.25):
+def paint(name, rgb, rough=0.42, grime=0.55, clearcoat=0.25, low_rgb=None, split_z=None, ref=None):
     """Locomotive paint: base colour, darker road grime toward the bottom, dust settled on top faces,
     streaks, and roughness variation."""
     key = "paint_" + name
     if key in _xm:
         return _xm[key]
-    rgb = tuple((c / 12.92) if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb)   # display colour -> linear
+    lin = lambda c3: tuple((c / 12.92) if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in c3)   # display -> linear
+    rgb = lin(rgb)
     m = bpy.data.materials.new(key)
     m.use_nodes = True
     nt = m.node_tree
@@ -79,6 +80,22 @@ def paint(name, rgb, rough=0.42, grime=0.55, clearcoat=0.25):
     mix = nt.nodes.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     mix.inputs[6].default_value = (*rgb, 1)
+    if low_rgb is not None:
+        # two-tone: lower colour below split_z, measured in the locomotive's own frame
+        tl = nt.nodes.new("ShaderNodeTexCoord")
+        tl.object = ref
+        sl = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tl.outputs["Object"], sl.inputs[0])
+        cmp = nt.nodes.new("ShaderNodeMath")
+        cmp.operation = "LESS_THAN"
+        cmp.inputs[1].default_value = split_z
+        nt.links.new(sl.outputs["Z"], cmp.inputs[0])
+        tone = nt.nodes.new("ShaderNodeMix")
+        tone.data_type = "RGBA"
+        tone.inputs[6].default_value = (*rgb, 1)
+        tone.inputs[7].default_value = (*lin(low_rgb), 1)
+        nt.links.new(cmp.outputs[0], tone.inputs["Factor"])
+        nt.links.new(tone.outputs[2], mix.inputs[6])
     mix.inputs[7].default_value = (0.09, 0.075, 0.06, 1)     # brake dust / road grime
     nt.links.new(ao_amt.outputs[0], mix.inputs["Factor"])
     nt.links.new(mix.outputs[2], b.inputs["Base Color"])
@@ -461,8 +478,8 @@ def wide_cab(e, M, body, band, s, ge=False):
         B("mirror", (0.03, 0.14, 0.24), (xs + sx * 0.25, cab_front - 0.25, ctop - 0.5), M["black"], e, 0.01)
     # stripe band wrapping the nose and cab
     for sx in (1, -1):
-        B("band", (0.015, s["cab_len"] + s["nose_len"] - 0.1, 0.16), (sx * (cw / 2 + 0.012), (nose_front + cab_rear) / 2, d + 0.55), band, e, 0.003)
-    B("band_nose", (cw - 0.1, 0.015, 0.16), (0, nose_front + 0.01, d + 0.55), band, e, 0.003)
+        B("band", (0.015, s["cab_len"] + s["nose_len"] - 0.1, 0.3), (sx * (cw / 2 + 0.012), (nose_front + cab_rear) / 2, s.get("split", d + 0.5)), band, e, 0.003)
+    B("band_nose", (cw - 0.1, 0.015, 0.3), (0, nose_front + 0.01, s.get("split", d + 0.5)), band, e, 0.003)
     # back wall of the cab: door to the walkway
     B("cab_backdoor", (0.62, 0.02, ctop - d - 0.6), (0.85, cab_rear - 0.005, (ctop + d) / 2 - 0.1), body, e, 0.01)
     cab_glass(e, M, "backdoor_win", 0.85, cab_rear - 0.02, ctop - 0.85, 0.4, 0.5)
@@ -598,7 +615,8 @@ def gp38_body(e, M, body, band, s):
         x = sx * hw / 2
         door_panels(e, M, body, x, y_rear + 3.0, y_front - 0.3, d + 0.15, ht - 0.2, 10, sx)
         grille(e, M, x, y_rear + 1.5, ht - 0.6, 2.6, 0.75, sx, 12, "rad_screen")
-        B("band", (0.015, y_front - y_rear - 0.2, 0.14), (x + sx * 0.008, (y_front + y_rear) / 2, d + 0.45), band, e, 0.003)
+        if "split" not in s or len(LIVERIES.get("s8", ())) < 4:
+            B("band", (0.015, y_front - y_rear - 0.2, 0.14), (x + sx * 0.008, (y_front + y_rear) / 2, d + 0.45), band, e, 0.003)
     headlight_pair(e, M, 0, y_rear - 0.005, ht - 0.35, horizontal=False, gap=0.24)
     return y_front, y_rear, cab_front, nf
 
@@ -616,21 +634,52 @@ SPEC = {
                  hood_w=1.82, rad_len=3.0, rad_w=1.82, tank=4.2),
 }
 
+LETTER_FONT = "/tmp/logo/BarlowCondensed-Black.ttf"
+
+
+def lettering(e, text, at, side, size, mat, name="lettering"):
+    """Painted lettering standing on a body side (side = +1 right, -1 left), reading front to back for the viewer."""
+    bpy.ops.object.text_add(location=at)
+    t = bpy.context.object
+    t.name = name
+    t.data.body = text
+    try:
+        t.data.font = bpy.data.fonts.load(LETTER_FONT, check_existing=True)
+    except Exception:
+        pass
+    t.data.size = size
+    t.data.align_x = "CENTER"
+    t.data.align_y = "CENTER"
+    t.data.extrude = 0.002
+    t.data.space_character = 1.05
+    t.rotation_euler = (math.radians(90), 0, math.radians(90 if side > 0 else -90))
+    t.data.materials.append(mat)
+    t.parent = e
+    return t
+
+
 LIVERIES = {
     # body, stripe band; placeholder fictional schemes (no names or logos yet)
     "a": ((0.42, 0.06, 0.05), (0.9, 0.78, 0.5)),       # maroon with cream band
     "b": ((0.08, 0.27, 0.15), (0.92, 0.7, 0.12)),      # forest green with gold
     "c": ((0.09, 0.12, 0.22), (0.84, 0.84, 0.82)),     # midnight blue with silver
+    # S8 default: deep maroon body, Vegas gold band, antique gold lettering
+    "s8": ((0.36, 0.08, 0.07), (0.77, 0.69, 0.42), (0.86, 0.66, 0.22), (0.17, 0.1, 0.07)),   # maroon over chocolate, Vegas gold band, gold lettering
 }
 
 
-def build_loco(kind, livery, name=None):
+def build_loco(kind, livery, name=None, number=None):
     s = dict(SPEC[kind])
     M = base_mats()
-    body = paint(kind + "_body", livery[0])
-    band = paint(kind + "_band", livery[1], 0.4, 0.4)
     e = bpy.data.objects.new(name or kind, None)
     bpy.context.scene.collection.objects.link(e)
+    SPLIT = s["deck"] + 1.0                  # two-tone split line, 1 m above the walkway
+    s["split"] = SPLIT
+    if len(livery) > 3:
+        body = paint((name or kind) + "_body", livery[0], low_rgb=livery[3], split_z=SPLIT, ref=e)
+    else:
+        body = paint((name or kind) + "_body", livery[0])
+    band = paint(kind + "_band", livery[1], 0.4, 0.4)
     L = s["L"]
     yf = L / 2 - 0.5
     frame_and_deck(e, M, body, s)
@@ -655,6 +704,24 @@ def build_loco(kind, livery, name=None):
         nf = s["cab_front"] + s["nose_len"]
         for sx in (1, -1):
             T("nose_rail", [(sx * (w / 2 - 0.06), nf + 0.05, d), (sx * (w / 2 - 0.06), nf + 0.05, d + 1.05), (sx * (w / 2 - 0.06), s["cab_front"] - 0.05, d + 1.05)], 0.019, M["yellow"], e)
+    # railroad lettering: road initials on both long-hood sides, unit number on the cab sides
+    if len(livery) > 2:
+        let = paint(kind + "_letter", livery[2], 0.4, 0.35)
+        cream = paint("cream_pin", (0.93, 0.87, 0.7), 0.4, 0.3)
+        hw = s["hood_w"]
+        ht = s["hood_top"]
+        d = s["deck"]
+        hy = (y_front + y_rear) / 2 + (0.6 if kind != "gp38" else 0.3)
+        num = number or {"sd70ace": "1201", "es44ac": "1401", "gp38": "2050"}[kind]
+        cab_side = (s["w"] - (0.16 if kind != "gp38" else 0.2)) / 2 + 0.015
+        for sx in (1, -1):
+            sp = s["split"]
+            z0, z1 = sp + 0.28, ht - 0.12
+            lettering(e, "S8", (sx * (hw / 2 + 0.012), hy, (z0 + z1) / 2 - 0.05), sx, (z1 - z0) * 1.38, let)
+            # Vegas gold band on the split line the full length of the long hood, cream pinstripe above it
+            B("hood_band", (0.012, y_front - y_rear - 0.3, 0.3), (sx * (hw / 2 + 0.008), (y_front + y_rear) / 2, sp), band, e, 0.002)
+            B("hood_pin", (0.012, y_front - y_rear - 0.3, 0.035), (sx * (hw / 2 + 0.008), (y_front + y_rear) / 2, sp + 0.21), cream, e, 0.001)
+            lettering(e, num, (sx * cab_side, s["cab_front"] - s["cab_len"] * 0.5, s["split"] + 0.55), sx, 0.42, let, "cabnumber")
     # rear end railings
     d, w = s["deck"], s["w"]
     for sx in (1, -1):
