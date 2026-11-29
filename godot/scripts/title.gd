@@ -653,6 +653,10 @@ func show_page(p: String, push: bool = true) -> void:
 			_loco_rows(v)
 			_choice(v, "CAB LAYOUT", func(): return game.cab_builder.LAYOUT_NAMES.get(game.cab_layout(), "STANDARD"), func(d): game.cycle_cab_layout(d))
 			info_lbl = _text(v, LOCO_INFO[game.loco_model][1], 15)
+			var srow := HBoxContainer.new()
+			srow.alignment = BoxContainer.ALIGNMENT_END
+			v.add_child(srow)
+			_button(srow, "DIESEL SHOP", func(): game.open_shop(), true)
 			var id: String = game.packs.pack_for_loco(game.loco_model)
 			if game.packs.installed(id):
 				_text(v, "HD cab installed", 15, Color(0.6, 1.0, 0.65, 0.9))

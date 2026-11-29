@@ -563,6 +563,7 @@ func reset_world() -> void:
 	_place_cab(0.0)
 
 func start_game() -> void:
+	fleet_run = Livery.load_fleet()   # pick up any changes made in the Diesel Shop
 	running = true
 	game_over = false
 	lever = 0
@@ -975,6 +976,7 @@ func _process(delta: float) -> void:
 		_autopilot(delta)
 	if running and not game_over:
 		_update_train(delta)
+		_wear_units(delta)
 	_stream()
 	xings.update(delta, front_d, speed, horn and running, train_len, time_s)
 	_place_cab(delta)
@@ -1348,6 +1350,8 @@ func _end_game(title: String, msg: String) -> void:
 	profile["miles"] = float(profile["miles"]) + front_d / 1609.34
 	DirAccess.remove_absolute(RUN_SAVE)
 	_save_best()
+	if fleet_run.size() > 0:
+		Livery.save_fleet(fleet_run)
 	var new_best := final > best
 	if new_best:
 		best = final
@@ -2071,6 +2075,38 @@ func set_profile_name(n: String) -> void:
 	profile["name"] = n.strip_edges() if n.strip_edges() != "" else "Engineer"
 	_save_best()
 
+# ---------------------------------------------------------------- diesel shop + earned weathering
+const Livery = preload("res://scripts/livery.gd")
+var shop_ui
+var fleet_run: Dictionary = {}
+
+func _test_shop(p: String) -> void:
+	open_shop()
+	if p != "main":
+		shop_ui.show_page(p)
+
+func open_shop() -> void:
+	if shop_ui == null:
+		shop_ui = preload("res://scripts/shop_ui.gd").new()
+		shop_ui.game = self
+		add_child(shop_ui)
+		shop_ui.on_close = func():
+			title.open()
+			title.show_page("locos")
+	title.close()
+	shop_ui.open(loco_model, int(consist["units"]))
+
+## Units in the consist pick up grime, dust, soot and brake dust as they run (see design/DIESEL_SHOP.md).
+## Weather and regions don't exist yet, so the territory is "clear, light dust" for now.
+func _wear_units(delta: float) -> void:
+	if fleet_run.is_empty():
+		fleet_run = Livery.load_fleet()
+	var k: String = Livery.KIND_OF.get(loco_model, "sd70ace")
+	var miles := speed * delta / 1609.34
+	var notch := lever if lever > 0 else 0
+	for i in mini(int(consist["units"]), Livery.MAX_UNITS):
+		Livery.wear(fleet_run[k][i], delta, miles, notch, clampf(auto_h / 0.86, 0.0, 1.0), sand, {"wet": 0.0, "dusty": 0.2, "sun": 0.6})
+
 func title_toast(msg: String) -> void:
 	title.toast(msg)
 
@@ -2097,6 +2133,9 @@ func enter_title() -> void:
 		hud.visible = false
 	else:
 		title.open()
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--shop-page="):
+				_test_shop.call_deferred(a.substr(12))
 	# the title is a still picture: no 3D rendering behind it (saves battery on phones)
 	get_viewport().disable_3d = not "--keep3d" in OS.get_cmdline_user_args()
 	_apply_settings()

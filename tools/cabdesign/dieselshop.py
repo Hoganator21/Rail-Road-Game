@@ -297,8 +297,8 @@ for sx in (PX0 + 0.05, PX1 - 0.05):
 FY = L / 2 + 3.2
 tube("bf_pole", [(0.95, FY, 0.0), (0.95, FY, 1.35)], 0.02, chrome)
 box("bf_sign", 0.68, 1.22, FY - 0.01, FY + 0.01, 0.95, 1.35, blue)
-text("STOP", (0.95, FY + 0.016, 1.2), 0.13, signm)
-text("MEN AT WORK", (0.95, FY + 0.016, 1.04), 0.06, signm)
+text("STOP", (0.95, FY + 0.016, 1.2), 0.13, signm, rot=(math.radians(90), 0, math.radians(180)))
+text("MEN AT WORK", (0.95, FY + 0.016, 1.04), 0.06, signm, rot=(math.radians(90), 0, math.radians(180)))
 box("bf_base", 0.8, 1.1, FY - 0.15, FY + 0.15, 0.0, 0.06, blue)
 # rolling tool chest, closed and squared up against the column
 TX, TY = BX - 1.0, 9.0
