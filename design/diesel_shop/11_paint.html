@@ -1,0 +1,37 @@
+<html><head><link rel=stylesheet href=s8.css><link rel=stylesheet href=shop.css><style>
+.pk{position:absolute;right:70px;top:64px;width:520px;padding:24px 26px}
+.sw{display:grid;grid-template-columns:repeat(8,1fr);gap:9px;margin:12px 0 18px}.sw i{height:50px;border-radius:3px;border:2px solid rgba(0,0,0,.6)}.sw i.on{border-color:var(--cream);box-shadow:0 0 0 3px var(--gold)}
+.hsv{display:flex;gap:14px;height:190px}.sq{flex:1;border-radius:3px;background:linear-gradient(0deg,#000,rgba(0,0,0,0)),linear-gradient(90deg,#fff,#b21f12);position:relative}
+.sq:after{content:"";position:absolute;left:68%;top:38%;width:18px;height:18px;border:3px solid #fff;border-radius:12px;box-shadow:0 0 0 2px #000}
+.hue{width:34px;border-radius:3px;background:linear-gradient(180deg,red,#ff0,lime,cyan,blue,#f0f,red);position:relative}.hue:after{content:"";position:absolute;left:-4px;right:-4px;top:2%;height:6px;border:2px solid #fff;box-shadow:0 0 0 1px #000}
+.row{display:flex;justify-content:space-between;align-items:center;font-family:BCB;font-size:22px;letter-spacing:.12em;margin-top:16px}
+.seg{display:flex;border:1px solid rgba(217,168,58,.5)}.seg span{padding:7px 16px;font-size:19px}.seg span.on{background:var(--gold);color:var(--ink)}
+.hex{border-bottom:2px solid var(--gold);padding:2px 8px;font-size:24px;color:#fff3d6}
+</style></head><body>
+<div class=bg style="background-image:url(./f_side.png)"></div><div class=vign></div>
+<div class=gta style="width:520px">
+ <div class=banner style="height:96px"><div class=t style="font-size:50px">PAINT</div><div class=s>DIESEL SHOP &middot; S8 1201</div></div>
+ <div class=sub-h><span>ZONE</span><b>1 / 7</b></div>
+ <div class=list>
+  <div class="li on">UPPER BODY<span class=v>Maroon</span></div>
+  <div class=li>LOWER BODY<span class=v>Chocolate</span></div>
+  <div class=li>BAND<span class=v>Vegas Gold</span></div>
+  <div class=li>PINSTRIPE<span class=v>Cream</span></div>
+  <div class=li>LETTERING<span class=v>Antique Gold</span></div>
+  <div class=li>FRAME &amp; TRUCKS<span class=v>Black</span></div>
+  <div class=li>HANDRAILS<span class=v>Safety Yellow</span></div>
+ </div>
+</div>
+<div class="panel rivets pk">
+ <div class=h2>HERITAGE COLORS</div>
+ <div class=sw><i class=on style="background:#5c1712"></i><i style="background:#7a2a1a"></i><i style="background:#8a3a14"></i><i style="background:#2a1a12"></i><i style="background:#4a3a2a"></i><i style="background:#c5b358"></i><i style="background:#d9a83a"></i><i style="background:#ecd9a6"></i>
+ <i style="background:#2c4a2a"></i><i style="background:#1f3a30"></i><i style="background:#1d2a44"></i><i style="background:#3a2a5a"></i><i style="background:#141414"></i><i style="background:#5a5a55"></i><i style="background:#b8b4a8"></i><i style="background:#e0a020"></i></div>
+ <div class=h2>CUSTOM</div>
+ <div class=hsv style="margin-top:12px"><div class=sq></div><div class=hue></div></div>
+ <div class=row><span>HEX</span><span class=hex>#5C1712</span></div>
+ <div class=row><span>FINISH</span><span class=seg><span>GLOSS</span><span class=on>SATIN</span><span>SUN FADED</span></span></div>
+ <div style="display:flex;justify-content:flex-end;gap:14px;margin-top:22px"><span class=btn>UNDO</span><span class="btn main">APPLY</span></div>
+</div>
+<div class=hint style="left:0;right:0;justify-content:center"><span><span class=key>&#8597;</span>ZONE</span><span><span class=key>A</span>PICK</span><span><span class=key>B</span>BACK</span><span><span class=key>R</span>ORBIT</span><span><span class=key>Y</span>SNAPSHOT</span></div>
+<div class=note style="left:620px;top:800px;max-width:620px">The camera glides to whichever zone you're painting (here: a full profile for the body). The color updates live on the locomotive. "Sun faded" ages the color the way real paint goes chalky.</div>
+</body></html>
