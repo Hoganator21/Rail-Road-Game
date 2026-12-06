@@ -1,0 +1,38 @@
+<html><head><link rel=stylesheet href=base.css><style>
+.tabs{position:absolute;left:0;right:0;top:150px;display:flex;justify-content:center;gap:10px}
+.tab{font-family:PopM;letter-spacing:.16em;font-size:22px;padding:10px 26px;opacity:.6;border-bottom:3px solid transparent}
+.tab.on{opacity:1;color:#ffd685;border-bottom-color:#ffd685}
+.panel{position:absolute;left:460px;width:1000px;top:240px;height:640px;background:rgba(10,8,6,.72);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:18px 0;overflow:hidden}
+.row{display:flex;align-items:center;height:78px;padding:0 34px;font-size:24px;letter-spacing:.08em;position:relative}
+.row .lbl{flex:1;font-family:PopM}
+.row .val{display:flex;align-items:center;gap:18px;font-family:PopM;font-size:24px}
+.arr{width:52px;height:52px;border-radius:26px;border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:28px}
+.vtxt{min-width:220px;text-align:center}
+.row.on{background:linear-gradient(90deg,rgba(255,214,133,.22),rgba(255,214,133,.06));}
+.row.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:6px;background:#ffd685;border-radius:3px}
+.row.on .lbl{color:#ffd685}
+.row.on .arr{border-color:#ffd685;color:#ffd685;background:rgba(255,214,133,.12)}
+.slider{width:340px;height:8px;border-radius:4px;background:rgba(255,255,255,.2);position:relative}
+.slider i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#ffd685}
+.slider b{position:absolute;top:-11px;width:30px;height:30px;border-radius:15px;background:#fff3d6}
+.desc{font-size:15px;opacity:.6;letter-spacing:.02em;font-family:Pop;margin-top:2px}
+.scroll{position:absolute;right:10px;top:24px;bottom:24px;width:6px;border-radius:3px;background:rgba(255,255,255,.1)}
+.scroll i{position:absolute;left:0;right:0;top:0;height:55%;border-radius:3px;background:rgba(255,214,133,.7)}
+</style></head><body>
+<div class=bg style="background-image:url(bg_title.jpg);filter:blur(6px) brightness(.55)"></div>
+<div style="position:absolute;left:0;right:0;top:56px;text-align:center"><div class=title style="font-size:54px">SETTINGS</div></div>
+<div class=tabs><span style="opacity:.5;font-family:PopM;padding:12px">LB &nbsp;&#8249;</span><div class="tab">AUDIO</div><div class="tab on">DISPLAY</div><div class=tab>CONTROLS</div><div class=tab>STORAGE</div><span style="opacity:.5;font-family:PopM;padding:12px">&#8250;&nbsp; RB</span></div>
+<div class=panel>
+ <div class="row on"><div class=lbl>GRAPHICS<div class=desc>High uses more battery on phones</div></div><div class=val><div class=arr>&#8249;</div><div class=vtxt>HIGH</div><div class=arr>&#8250;</div></div></div>
+ <div class=row><div class=lbl>FIELD OF VIEW</div><div class=val><div class=slider><i style="width:43%"></i><b style="left:41%"></b></div><div style="width:70px;text-align:right">70&deg;</div></div></div>
+ <div class=row><div class=lbl>CAB CAMERA SWAY</div><div class=val><div class=arr>&#8249;</div><div class=vtxt>NORMAL</div><div class=arr>&#8250;</div></div></div>
+ <div class=row><div class=lbl>UNITS</div><div class=val><div class=arr>&#8249;</div><div class=vtxt>MPH / FEET</div><div class=arr>&#8250;</div></div></div>
+ <div class=row><div class=lbl>FULLSCREEN</div><div class=val><div class=arr>&#8249;</div><div class=vtxt>ON</div><div class=arr>&#8250;</div></div></div>
+ <div class=row><div class=lbl>SHOW FPS</div><div class=val><div class=arr>&#8249;</div><div class=vtxt>OFF</div><div class=arr>&#8250;</div></div></div>
+ <div class=row style="opacity:.45"><div class=lbl>HUD SIZE</div><div class=val><div class=slider><i style="width:60%"></i><b style="left:58%"></b></div><div style="width:70px;text-align:right">100%</div></div></div>
+ <div class=row style="opacity:.2"><div class=lbl>SUBTITLES</div></div>
+ <div class=scroll><i></i></div>
+</div>
+<div class=hint style="left:0;right:0;justify-content:center"><span><span class=key>&#8597;</span>MOVE</span><span><span class=key>&#8596;</span>CHANGE</span><span><span class=key>LB</span><span class=key>RB</span>SECTIONS</span><span><span class=key>B</span>BACK</span><span><span class=key>Y</span>DEFAULTS</span></div>
+<div class=note style="left:40px;top:300px;max-width:380px">Every option is a full-width row in a dark panel. The selected row gets a gold bar and its arrows light up. Long pages scroll (bar on the right), rows fade near the edge. Tabs across the top replace the old sub-menus. Touch: tap a row's arrows, drag sliders, swipe the list.</div>
+</body></html>

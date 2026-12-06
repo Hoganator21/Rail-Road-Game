@@ -1,0 +1,25 @@
+.gta{position:absolute;left:70px;top:64px;width:600px}
+.banner{height:118px;background:linear-gradient(180deg,#6a1c15,#4a120d);border:1px solid rgba(217,168,58,.55);border-bottom:4px solid var(--vgold);display:flex;flex-direction:column;justify-content:center;padding:0 30px;box-shadow:0 18px 50px rgba(0,0,0,.6);position:relative}
+.banner .t{font-family:BCK;font-size:62px;letter-spacing:.12em;color:var(--cream);line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.banner .s{font-family:BCB;font-size:20px;letter-spacing:.3em;color:var(--gold);margin-top:6px}
+.banner::after{content:"";position:absolute;right:18px;top:14px;width:8px;height:8px;border-radius:4px;background:rgba(217,168,58,.7);box-shadow:0 74px 0 rgba(217,168,58,.7)}
+.sub-h{background:rgba(14,9,6,.92);padding:12px 30px;font-family:BCB;font-size:21px;letter-spacing:.2em;color:var(--cream);display:flex;justify-content:space-between;opacity:.95}
+.sub-h b{color:var(--gold);font-weight:normal}
+.list{background:rgba(20,13,9,.78)}
+.li{display:flex;justify-content:space-between;align-items:center;padding:0 30px;height:62px;font-family:BCB;font-size:29px;letter-spacing:.12em;border-top:1px solid rgba(236,217,166,.06)}
+.li span.v{font-family:BCS;font-size:23px;letter-spacing:.06em;color:rgba(236,217,166,.7)}
+.li span.v:after{content:"  \203A";color:var(--gold)}
+.li.on{background:linear-gradient(90deg,#e2b54a,#c5a84f);color:var(--ink);box-shadow:inset 8px 0 0 var(--maroon)}
+.li.on span.v{color:rgba(20,13,9,.75)}.li.on span.v:after{color:var(--ink)}
+.desc{background:rgba(14,9,6,.9);padding:14px 30px 16px;font-family:BCM;font-size:21px;line-height:1.35;color:rgba(236,217,166,.85);letter-spacing:.03em;border-top:2px solid rgba(217,168,58,.35)}
+.plate{position:absolute;right:70px;bottom:110px;text-align:right}
+.plate .num{font-family:BCK;font-size:120px;line-height:.9;letter-spacing:.06em;color:var(--cream);text-shadow:0 6px 30px rgba(0,0,0,.8)}
+.plate .num em{font-style:normal;color:var(--gold)}
+.plate .mdl{font-family:BCB;font-size:26px;letter-spacing:.3em;color:var(--gold);margin-top:8px;text-shadow:0 2px 8px #000}
+.plate .stats{display:flex;gap:34px;justify-content:flex-end;margin-top:16px;font-family:BCS;font-size:18px;letter-spacing:.14em;color:rgba(236,217,166,.75);text-shadow:0 2px 6px #000}
+.plate .stats b{display:block;font-family:BCB;font-size:30px;color:var(--cream);letter-spacing:.04em}
+.camchip{position:absolute;right:70px;top:64px;display:flex;gap:12px;align-items:center;font-family:BCB;font-size:20px;letter-spacing:.2em}
+.camchip .c{padding:10px 18px;border:1px solid rgba(217,168,58,.5);background:rgba(20,13,9,.7)}
+.camchip .c.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.vign{position:absolute;inset:0;background:radial-gradient(ellipse at 60% 55%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%)}
+.note{font-family:BCR}

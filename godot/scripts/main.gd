@@ -200,6 +200,8 @@ func _ready() -> void:
 		elif a.begins_with("--consist="):
 			var cs := a.substr(10).split(",")
 			consist_override = {"cars": int(cs[0]), "load": cs[1], "units": int(cs[2]), "dpu": cs[3] if cs.size() > 3 else "none"}
+		elif a == "--nohud":
+			debug_nohud = true
 		elif a.begins_with("--layout="):
 			debug_layout = a.substr(9)
 		elif a.begins_with("--eye-x="):
@@ -561,6 +563,7 @@ func reset_world() -> void:
 	_place_cab(0.0)
 
 func start_game() -> void:
+	fleet_run = Livery.load_fleet()   # pick up any changes made in the Diesel Shop
 	running = true
 	game_over = false
 	lever = 0
@@ -954,6 +957,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # ================================================================ main loop
 func _process(delta: float) -> void:
+	if debug_nohud and hud.visible:
+		hud.visible = false
 	delta = minf(delta, 0.1)
 	if paused:
 		hud.refresh()
@@ -971,6 +976,7 @@ func _process(delta: float) -> void:
 		_autopilot(delta)
 	if running and not game_over:
 		_update_train(delta)
+		_wear_units(delta)
 	_stream()
 	xings.update(delta, front_d, speed, horn and running, train_len, time_s)
 	_place_cab(delta)
@@ -1344,6 +1350,8 @@ func _end_game(title: String, msg: String) -> void:
 	profile["miles"] = float(profile["miles"]) + front_d / 1609.34
 	DirAccess.remove_absolute(RUN_SAVE)
 	_save_best()
+	if fleet_run.size() > 0:
+		Livery.save_fleet(fleet_run)
 	var new_best := final > best
 	if new_best:
 		best = final
@@ -1987,12 +1995,13 @@ var packs
 var cine
 var title
 var fps_label: Label
-var settings := {"cab_layout": {}, "title_video": true, "vol_master": 1.0, "vol_engine": 0.9, "vol_horn": 1.0, "vol_ambient": 0.9, "fov": 70.0, "fullscreen": false, "show_fps": false}
+var settings := {"cab_layout": {}, "vol_master": 1.0, "vol_engine": 0.9, "vol_horn": 1.0, "vol_ambient": 0.9, "fov": 70.0, "fullscreen": false, "show_fps": false}
 var profile := {"name": "Engineer", "runs": 0, "miles": 0.0}
 var run_seed := 0
 var jrng := RandomNumberGenerator.new()
 
 var debug_layout := ""
+var debug_nohud := false
 func cab_layout() -> String:
 	if debug_layout != "":
 		return debug_layout
@@ -2060,14 +2069,43 @@ func _apply_settings() -> void:
 func set_setting(key: String, v) -> void:
 	settings[key] = v
 	_apply_settings()
-	if key == "title_video" and title_mode:
-		title.start_video()
-		get_viewport().disable_3d = title.video_on()
 	_save_best()
 
 func set_profile_name(n: String) -> void:
 	profile["name"] = n.strip_edges() if n.strip_edges() != "" else "Engineer"
 	_save_best()
+
+# ---------------------------------------------------------------- diesel shop + earned weathering
+const Livery = preload("res://scripts/livery.gd")
+var shop_ui
+var fleet_run: Dictionary = {}
+
+func _test_shop(p: String) -> void:
+	open_shop()
+	if p != "main":
+		shop_ui.show_page(p)
+
+func open_shop() -> void:
+	if shop_ui == null:
+		shop_ui = preload("res://scripts/shop_ui.gd").new()
+		shop_ui.game = self
+		add_child(shop_ui)
+		shop_ui.on_close = func():
+			title.open()
+			title.show_page("locos")
+	title.close()
+	shop_ui.open(loco_model, int(consist["units"]))
+
+## Units in the consist pick up grime, dust, soot and brake dust as they run (see design/DIESEL_SHOP.md).
+## Weather and regions don't exist yet, so the territory is "clear, light dust" for now.
+func _wear_units(delta: float) -> void:
+	if fleet_run.is_empty():
+		fleet_run = Livery.load_fleet()
+	var k: String = Livery.KIND_OF.get(loco_model, "sd70ace")
+	var miles := speed * delta / 1609.34
+	var notch := lever if lever > 0 else 0
+	for i in mini(int(consist["units"]), Livery.MAX_UNITS):
+		Livery.wear(fleet_run[k][i], delta, miles, notch, clampf(auto_h / 0.86, 0.0, 1.0), sand, {"wet": 0.0, "dusty": 0.2, "sun": 0.6})
 
 func title_toast(msg: String) -> void:
 	title.toast(msg)
@@ -2089,20 +2127,21 @@ func enter_title() -> void:
 		if a.begins_with("--title-start-d="):
 			front_d = float(a.substr(16))
 	_stream()
-	speed = cine.SPEED
+	speed = 0.0
 	snd.start()
-	cine.start()
 	if "--record" in OS.get_cmdline_user_args():
 		hud.visible = false
 	else:
 		title.open()
-	# with title videos installed, the live 3D cinematic is only a fallback
-	get_viewport().disable_3d = title.video_on() and not "--keep3d" in OS.get_cmdline_user_args()
+		for a in OS.get_cmdline_user_args():
+			if a.begins_with("--shop-page="):
+				_test_shop.call_deferred(a.substr(12))
+	# the title is a still picture: no 3D rendering behind it (saves battery on phones)
+	get_viewport().disable_3d = not "--keep3d" in OS.get_cmdline_user_args()
 	_apply_settings()
 
 func _leave_title() -> void:
 	title_mode = false
-	cine.stop()
 	title.close()
 	hud.visible = true
 	BEHIND_KEEP = 450.0
@@ -2125,26 +2164,11 @@ func go_to_main_menu() -> void:
 	enter_title()
 
 func _title_process(delta: float) -> void:
-	var d_prev := front_d
-	speed = cine.SPEED
-	front_d += speed * delta
-	_stream()
-	_joint_clacks(d_prev, front_d)
-	# blow for the crossings just like a real engineer would
-	var xc: Dictionary = xings.whistle_post_ahead(front_d)
+	# quiet: a parked unit idling somewhere off in the yard, plus the wind. No horn.
+	speed = 0.0
 	horn = false
-	if not xc.is_empty():
-		var ah: float = xc["d"] - front_d
-		if ah < 395.0:
-			if not xc.has("ap_t0"):
-				xc["ap_t0"] = time_s
-			var t: float = time_s - xc["ap_t0"]
-			horn = (t < 2.0) or (t > 3.0 and t < 5.0) or (t > 6.0 and t < 6.5) or (t > 7.3 and ah > 0.0)
-	xings.update(delta, front_d, speed, horn, cine.train_len, time_s)
-	_place_cab(delta)
-	cine.update(delta)
-	snd.update(delta, {"speed": speed, "notch": 6, "power": 0.75, "dyn": 0.0, "bp": 90.0, "bc": 0.0, "lbc": 0.0,
-		"emergency": false, "horn": horn, "bell": false, "alert": 0, "running": true})
+	snd.update(delta, {"speed": 0.0, "notch": 0, "power": 0.0, "dyn": 0.0, "bp": 90.0, "bc": 0.0, "lbc": 0.0,
+		"emergency": false, "horn": false, "bell": false, "alert": 0, "running": true})
 
 # ---------------------------------------------------------------- save / continue
 func has_saved_run() -> bool:
